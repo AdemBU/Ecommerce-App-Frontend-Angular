@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <h4 class="alert alert-success">Product Update</h4>
+  <form #updateForm="ngForm" (ngSubmit)="update()">
+    <div class="form-group">
+      <label for="productName">Product Name</label>
+      <input
+        type="text"
+        #productName
+        name="productName"
+        class="form-control"
+        required
+        minlength="3"
+        [(ngModel)]="updateModel.productName"
+        [appChechInputValid]="productName"
+      />
+      <div class="invalid-feedback">Product Name is required</div>
+    </div>
+    <div class="form-group mt-2">
+      <label for="description">Description</label>
+      <textarea
+        #description
+        name="description"
+        class="form-control"
+        required
+        minlength="10"
+        [(ngModel)]="updateModel.description"
+        [appChechInputValid]="description"
+      ></textarea>
+      <div class="invalid-feedback">Description is required</div>
+    </div>
+    <div class="form-group mt-2">
+      <label for="price">Price</label>
+      <textarea
+        #price
+        name="price"
+        class="form-control"
+        required
+        [(ngModel)]="updateModel.price"
+        [appChechInputValid]="price"
+      ></textarea>
+      <div class="invalid-feedback">Price is required</div>
+    </div>
+    <div class="form-group mt-2">
+      <label for="unitsInStock">UnitsInStock</label>
+      <textarea
+        #unitsInStock
+        name="unitsInStock"
+        class="form-control"
+        required
+        [(ngModel)]="updateModel.unitsInStock"
+        [appChechInputValid]="unitsInStock"
+      ></textarea>
+      <div class="invalid-feedback">UnitsInStock is required</div>
+    </div>
+    <div class="form-group mt-2">
+      <button class="btn btn-primary w-100" [disabled]="!updateForm.valid">Update</button>
+    </div>
+  </form>
+</div>
